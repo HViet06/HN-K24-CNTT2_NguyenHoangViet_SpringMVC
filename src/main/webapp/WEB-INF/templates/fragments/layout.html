@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="siteHeader(pageTitle)" class="site-header">
+    <div class="container">
+        <h1 th:text="${pageTitle}">Tieu de trang</h1>
+        <p>Spring MVC + Thymeleaf demo quan ly sach</p>
+    </div>
+</header>
+<footer th:fragment="siteFooter" class="site-footer">
+    <div class="container">
+        <p>Spring MVC Book Management</p>
+    </div>
+</footer>
+</body>
+</html>

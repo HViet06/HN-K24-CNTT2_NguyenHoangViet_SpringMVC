@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Title</title>
+</head>
+<body>
+<div th:replace="~{fragments/layout :: siteHeader('Chi tiet sach')}"></div>
+
+<main class="container">
+    <section class="detail-card">
+        <p><strong>Ma so:</strong> <span th:text="${book.id}">1</span></p>
+        <p><strong>Ten sach:</strong> <span th:text="${book.name}">Ten sach</span></p>
+        <p><strong>Tac gia:</strong> <span th:text="${book.author}">Tac gia</span></p>
+        <p><strong>Gia ban:</strong> <span th:text="${#numbers.formatDecimal(book.price, 0, 'COMMA', 0, 'POINT')} + ' VND'">300000 VND</span></p>
+        <a class="back-link" th:href="@{/books}">Quay lai danh sach</a>
+    </section>
+</main>
+
+<div th:replace="~{fragments/layout :: siteFooter}"></div>
+</body>
+</html>

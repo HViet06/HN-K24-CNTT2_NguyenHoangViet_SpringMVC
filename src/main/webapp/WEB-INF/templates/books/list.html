@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Title</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: siteHeader('Danh sach sach')}"></div>
+<main class="container">
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Ma so</th>
+            <th>Ten sach</th>
+            <th>Tac gia</th>
+            <th>Gia ban</th>
+            <th>Chi tiet</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="book : ${books}" th:classappend="${book.price >= 300000} ? 'table-warning' : ''">
+            <td th:text="${book.id}">1</td>
+            <td th:text="${book.name}">Ten sach</td>
+            <td th:text="${book.author}">Tac gia</td>
+            <td th:text="${#numbers.formatDecimal(book.price, 0, 'COMMA', 0, 'POINT')} + ' VND'">300000 VND</td>
+            <td>
+                <a th:href="@{/books/{id}(id=${book.id})}" class="btn btn-primary">Xem chi tiet</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+
+<div th:replace="~{fragments/layout :: siteFooter}"></div>
+</body>
+</html>
